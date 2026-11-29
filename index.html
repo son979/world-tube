@@ -5,6 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WORLD TUBE</title>
+
+<!-- إعدادات التطبيق -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ff3030">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WORLD TUBE">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -40,8 +48,6 @@ select{color:white}
 label{display:block;margin-top:10px}
 #cameraPreview{width:100%;background:#000;display:none}
 .preview{width:100%;max-height:300px;background:#000;margin-top:10px}
-
-/* الحساب */
 .profile-head{background:#1b1b1b;border-radius:14px;padding:20px;text-align:center;margin-bottom:18px}
 .profile-avatar{width:100px;height:100px;border-radius:50%;background:#333;margin:0 auto 12px;display:grid;place-items:center;font-size:35px;overflow:hidden;border:3px solid #444}
 .profile-name{font-size:21px;font-weight:bold;margin:8px 0}
@@ -67,16 +73,12 @@ label{display:block;margin-top:10px}
 .edit-box.open{display:block}
 .account-section-title{font-size:18px;margin:20px 0 13px}
 .download-note{color:#999;font-size:12px;line-height:1.6;margin:12px 0}
-
-/* تسجيل الحساب */
 .auth-box{background:#1b1b1b;border-radius:12px;padding:15px;margin-bottom:15px}
 .auth-box h3{margin-top:0}
 .auth-buttons{display:flex;gap:8px;flex-wrap:wrap}
 .auth-buttons button{flex:1;min-width:110px}
 .auth-status{font-size:13px;color:#aaa;line-height:1.7;margin:8px 0}
 .auth-email{color:#eee;overflow-wrap:anywhere}
-
-/* المقاطع القصيرة */
 #shortsPage{position:fixed;inset:0;background:#000;z-index:20;display:none;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:0}
 #shortsPage.active{display:block}
 #shortsList{display:flex;flex-direction:column;align-items:center;gap:0;padding:0}
@@ -106,8 +108,6 @@ label{display:block;margin-top:10px}
 .short-muted{position:absolute;top:18px;left:18px;color:white;background:#2229;border:0;border-radius:50%;width:38px;height:38px;z-index:4}
 .short-progress{position:absolute;top:0;left:0;right:0;height:3px;background:#ffffff33;z-index:4}
 .short-progress span{display:block;height:100%;width:0;background:#ff3030}
-
-/* مشاهدة الفيديو */
 #watchPage{display:none;padding-bottom:30px}
 #watchPage.active{display:block}
 .watch-player{position:relative;background:#000;width:100%;aspect-ratio:16/9}
@@ -187,47 +187,35 @@ label{display:block;margin-top:10px}
  <div class="video-grid" id="videos"><div class="empty">لا توجد فيديوهات حالياً</div></div>
 </section>
 
-<!-- صفحة صناعة الفيديو -->
 <section class="page" id="createPage">
 <h2>صناعة الفيديو</h2>
 <div class="form-box">
-
  <button class="action-btn" onclick="startCamera()">🎥 إنشاء فيديو بالكاميرا</button>
  <button class="secondary-btn" onclick="document.getElementById('videoFile').click()">＋ إضافة فيديو من الجهاز</button>
-
  <input type="file" id="videoFile" accept="video/*" hidden onchange="chooseVideo(event)">
-
  <video id="cameraPreview" autoplay playsinline muted></video>
-
  <div id="cameraButtons" style="display:none">
   <button class="action-btn" onclick="toggleRecording()" id="recordBtn">● بدء التسجيل</button>
   <button class="secondary-btn" onclick="switchCamera()">تبديل الكاميرا</button>
   <button class="secondary-btn" onclick="stopCamera()">إغلاق الكاميرا</button>
  </div>
-
  <video id="uploadPreview" class="preview" controls playsinline style="display:none"></video>
-
  <h3>صورة غلاف الفيديو</h3>
  <input type="file" id="coverFile" accept="image/*" onchange="chooseCover(event)">
  <img id="coverPreview" style="display:none;width:100%;max-height:220px;object-fit:contain">
-
  <input id="videoTitle" placeholder="عنوان الفيديو">
  <textarea id="videoDescription" placeholder="وصف الفيديو"></textarea>
-
  <label>نوع المقطع</label>
  <select id="videoType" style="width:100%;padding:12px;background:#292929;border-radius:8px">
   <option value="normal">فيديو عادي</option>
   <option value="short">فيديو قصير (10 دقائق كحد أقصى)</option>
  </select>
-
  <label>التصنيف</label>
  <select id="videoCategory" style="width:100%;padding:12px;background:#292929;border-radius:8px">
   <option>الترفيه</option><option>الألعاب</option><option>الأنمي</option><option>الرياضة</option><option>التقنية</option><option>التعليم</option><option>الموسيقى</option>
  </select>
-
  <label>ملف الترجمة (VTT)</label>
  <input type="file" id="subtitleFile" accept=".vtt,text/vtt">
-
  <button class="action-btn" onclick="publishVideo()">نشر الفيديو</button>
 </div>
 </section>
@@ -246,9 +234,7 @@ label{display:block;margin-top:10px}
  <div id="notificationList"></div>
 </section>
 
-<!-- الحساب -->
 <section class="page" id="accountPage">
-
  <div class="auth-box">
   <h3>حساب WORLD TUBE</h3>
   <div id="authStatus" class="auth-status">سجّل الدخول بالبريد الإلكتروني لحفظ ملف حسابك.</div>
@@ -304,7 +290,6 @@ label{display:block;margin-top:10px}
  <div id="accountContent"></div>
 </section>
 
-<!-- مشاهدة الفيديو -->
 <section class="page" id="watchPage">
  <button class="back-button" onclick="backToHome()">← الرجوع للفيديوهات</button>
  <div class="watch-layout">
@@ -335,7 +320,6 @@ label{display:block;margin-top:10px}
 </section>
 </main>
 
-<!-- صفحة الفيديوهات القصيرة -->
 <div id="shortsPage">
  <button class="short-back" onclick="closeShorts()">✕</button>
  <div id="shortsList"><div class="empty">لا توجد مقاطع قصيرة حالياً</div></div>
@@ -350,7 +334,6 @@ label{display:block;margin-top:10px}
 </nav>
 
 <script>
-/* إعداد Supabase */
 const SUPABASE_URL='https://ihhepocyrxrpwxqvyjju.supabase.co';
 const SUPABASE_KEY='sb_publishable_yLbmEIPPkSRYJ8orynyJ7Q_QAZqvOvZ';
 let supabaseClient=null;
@@ -362,4 +345,915 @@ try{
  }
 }catch(e){console.log('تعذر تهيئة Supabase',e)}
 
-let selectedVideo=null,selectedCover=null,camera
+let selectedVideo=null,selectedCover=null,cameraStream=null,recorder=null,recordedChunks=[],facingMode='environment';
+let allVideos=[],shorts=[],notifications=[],comments=[],currentVideo=null,liked=false,disliked=false,subscribed=false;
+let accountTab='myVideos';
+let profile={name:'قناتي',handle:'@my_channel',bio:'مرحباً بكم في قناتي على WORLD TUBE',image:''};
+let watchHistory=[],downloadedVideos=[],likedVideos=[],mySubscriptions=[];
+let shortObserver=null;
+
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+
+function saveAccountData(){
+ try{
+  localStorage.setItem('wt_profile',JSON.stringify(profile));
+  localStorage.setItem('wt_history',JSON.stringify(watchHistory));
+  localStorage.setItem('wt_downloads',JSON.stringify(downloadedVideos));
+  localStorage.setItem('wt_liked',JSON.stringify(likedVideos));
+  localStorage.setItem('wt_subscriptions',JSON.stringify(mySubscriptions));
+ }catch(e){console.log('تعذر حفظ البيانات',e)}
+}
+
+function loadAccountData(){
+ try{
+  profile={...profile,...JSON.parse(localStorage.getItem('wt_profile')||'{}')};
+  watchHistory=JSON.parse(localStorage.getItem('wt_history')||'[]');
+  downloadedVideos=JSON.parse(localStorage.getItem('wt_downloads')||'[]');
+  likedVideos=JSON.parse(localStorage.getItem('wt_liked')||'[]');
+  mySubscriptions=JSON.parse(localStorage.getItem('wt_subscriptions')||'[]');
+ }catch(e){}
+ updateProfileDisplay();
+}
+
+function updateProfileDisplay(){
+ document.getElementById('profileName').textContent=profile.name;
+ document.getElementById('profileHandle').textContent=profile.handle;
+ document.getElementById('profileBio').textContent=profile.bio;
+ const avatar=profile.image?'<img src="'+profile.image+'">':'●';
+ document.getElementById('profileAvatar').innerHTML=avatar;
+ document.getElementById('headerAvatar').innerHTML=avatar;
+ document.getElementById('myVideoCount').textContent=allVideos.length+shorts.length;
+ document.getElementById('mySubscriberCount').textContent='0';
+ document.getElementById('myFollowingCount').textContent=mySubscriptions.length;
+}
+
+function setAuthStatus(message){
+ document.getElementById('authStatus').textContent=message;
+}
+
+function updateAuthUI(){
+ const form=document.getElementById('authForm');
+ const out=document.getElementById('signOutBtn');
+ if(currentUser){
+  form.style.display='none';
+  out.style.display='block';
+  setAuthStatus('تم تسجيل الدخول: '+currentUser.email);
+ }else{
+  form.style.display='block';
+  out.style.display='none';
+  setAuthStatus('سجّل الدخول بالبريد الإلكتروني لحفظ ملف حسابك.');
+ }
+}
+
+async function signUp(){
+ if(!supabaseClient){alert('تعذر الاتصال بخدمة الحسابات. تحقق من اتصال الإنترنت.');return}
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ if(!email||!password){alert('اكتب البريد الإلكتروني وكلمة المرور.');return}
+ if(password.length<6){alert('كلمة المرور يجب أن تكون 6 أحرف على الأقل.');return}
+ const {data,error}=await supabaseClient.auth.signUp({email,password});
+ if(error){alert('تعذر إنشاء الحساب: '+error.message);return}
+ if(data.user){
+  currentUser=data.user;
+  if(data.session){
+   await ensureProfile();
+   updateAuthUI();
+   alert('تم إنشاء الحساب وتسجيل الدخول.');
+  }else{
+   setAuthStatus('تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.');
+   alert('تم إرسال رسالة تأكيد إلى بريدك الإلكتروني إذا كان تأكيد البريد مفعّلاً.');
+  }
+ }
+}
+
+async function signIn(){
+ if(!supabaseClient){alert('تعذر الاتصال بخدمة الحسابات. تحقق من اتصال الإنترنت.');return}
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ if(!email||!password){alert('اكتب البريد الإلكتروني وكلمة المرور.');return}
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error){alert('تعذر تسجيل الدخول: '+error.message);return}
+ currentUser=data.user;
+ await ensureProfile();
+ updateAuthUI();
+ updateProfileDisplay();
+ alert('تم تسجيل الدخول بنجاح.');
+}
+
+async function signOut(){
+ if(!supabaseClient)return;
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){alert('تعذر تسجيل الخروج: '+error.message);return}
+ currentUser=null;
+ updateAuthUI();
+ alert('تم تسجيل الخروج.');
+}
+
+async function resetPassword(){
+ if(!supabaseClient){alert('خدمة الحسابات غير متاحة حالياً.');return}
+ const email=document.getElementById('authEmail').value.trim();
+ if(!email){alert('اكتب بريدك الإلكتروني أولاً.');return}
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email);
+ if(error){alert('تعذر إرسال رابط الاستعادة: '+error.message);return}
+ alert('إذا كان البريد مسجلاً، فستصلك رسالة استعادة كلمة المرور.');
+}
+
+async function ensureProfile(){
+ if(!supabaseClient||!currentUser)return;
+ const {data,error}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
+ if(error){console.log('تعذر قراءة الملف الشخصي',error);return}
+ if(data){
+  profile.name=data.display_name||profile.name;
+  profile.handle=data.username||profile.handle;
+  profile.bio=data.bio||'';
+  profile.image=data.avatar_url||profile.image;
+  saveAccountData();
+  updateProfileDisplay();
+ }else{
+  const {error:insertError}=await supabaseClient.from('profiles').insert({
+   id:currentUser.id,email:currentUser.email,username:profile.handle,
+   display_name:profile.name,bio:profile.bio,avatar_url:profile.image||null
+  });
+  if(insertError)console.log('تعذر إنشاء الملف الشخصي',insertError);
+ }
+}
+
+async function saveProfileToCloud(){
+ if(!supabaseClient||!currentUser)return;
+ const {error}=await supabaseClient.from('profiles').upsert({
+  id:currentUser.id,email:currentUser.email,username:profile.handle,
+  display_name:profile.name,bio:profile.bio,avatar_url:profile.image||null
+ },{onConflict:'id'});
+ if(error)alert('تم حفظ التعديلات على هذا الجهاز، لكن تعذر حفظها في الحساب السحابي: '+error.message);
+ else alert('تم حفظ تعديلات الحساب.');
+}
+
+async function checkLogin(){
+ if(!supabaseClient){updateAuthUI();return}
+ const {data}=await supabaseClient.auth.getSession();
+ currentUser=data.session?.user||null;
+ if(currentUser)await ensureProfile();
+ updateAuthUI();
+ supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  currentUser=session?.user||null;
+  updateAuthUI();
+  if(currentUser)ensureProfile();
+ });
+}
+
+function openPage(id,button){
+ stopCamera();
+ stopShortVideos();
+ document.getElementById('shortsPage').style.display='none';
+ document.getElementById('mainHeader').style.display='';
+ document.getElementById('categories').style.display='';
+ document.getElementById('bottomNav').style.display='flex';
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ else{
+  const map={homePage:0,createPage:2,chatPage:3,accountPage:4};
+  if(map[id]!==undefined)document.querySelectorAll('nav button')[map[id]].classList.add('active');
+ }
+ if(id==='accountPage')renderAccount();
+}
+
+function backToHome(){openPage('homePage')}
+
+function filterCategory(category,button){
+ document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.querySelectorAll('#videos .video-card').forEach(card=>{
+  card.style.display=category==='الكل'||card.dataset.category===category?'block':'none';
+ });
+}
+
+function captureThumbnail(src){
+ return new Promise(resolve=>{
+  const v=document.createElement('video');
+  v.muted=true;v.preload='auto';v.playsInline=true;v.src=src;
+  let done=false;
+  const finish=x=>{
+   if(done)return;
+   done=true;v.removeAttribute('src');v.load();resolve(x);
+  };
+  v.addEventListener('loadeddata',()=>{
+   try{v.currentTime=Math.min(1,v.duration/2||0)}
+   catch(e){finish(null)}
+  },{once:true});
+  v.addEventListener('seeked',()=>{
+   try{
+    const c=document.createElement('canvas');c.width=640;c.height=360;
+    const ctx=c.getContext('2d');
+    const r=Math.max(640/v.videoWidth,360/v.videoHeight);
+    ctx.drawImage(v,(640-v.videoWidth*r)/2,(360-v.videoHeight*r)/2,v.videoWidth*r,v.videoHeight*r);
+    finish(c.toDataURL('image/jpeg',.82));
+   }catch(e){finish(null)}
+  },{once:true});
+  v.addEventListener('error',()=>finish(null),{once:true});
+  setTimeout(()=>finish(null),9000);
+ });
+}
+
+function getVideoDuration(src){
+ return new Promise((resolve,reject)=>{
+  const v=document.createElement('video');v.preload='metadata';
+  v.onloadedmetadata=()=>{
+   const duration=v.duration;v.removeAttribute('src');v.load();
+   if(!Number.isFinite(duration))reject(new Error('تعذر قراءة مدة الفيديو'));
+   else resolve(duration);
+  };
+  v.onerror=()=>reject(new Error('تعذر قراءة الفيديو'));
+  v.src=src;
+ });
+}
+
+function chooseVideo(e){
+ const file=e.target.files[0];if(!file)return;
+ selectedVideo=URL.createObjectURL(file);selectedCover=null;
+ const p=document.getElementById('uploadPreview');
+ p.src=selectedVideo;p.style.display='block';
+ document.getElementById('coverPreview').style.display='none';
+ captureThumbnail(selectedVideo).then(img=>{
+  if(img&&!selectedCover){selectedCover=img;showCoverPreview(img)}
+ });
+}
+
+function chooseCover(e){
+ const f=e.target.files[0];if(!f)return;
+ const reader=new FileReader();
+ reader.onload=()=>{selectedCover=reader.result;showCoverPreview(selectedCover)};
+ reader.readAsDataURL(f);
+}
+
+function showCoverPreview(src){
+ const img=document.getElementById('coverPreview');
+ img.src=src;img.style.display='block';
+}
+
+async function startCamera(){
+ try{
+  stopCamera();
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode},audio:true});
+  const p=document.getElementById('cameraPreview');
+  p.srcObject=cameraStream;p.style.display='block';
+  document.getElementById('cameraButtons').style.display='block';
+ }catch(e){
+  alert('تعذر فتح الكاميرا. تأكد من السماح باستخدام الكاميرا والميكروفون.');
+ }
+}
+
+async function switchCamera(){
+ if(recorder&&recorder.state==='recording'){alert('أوقف التسجيل أولاً.');return}
+ facingMode=facingMode==='environment'?'user':'environment';
+ await startCamera();
+}
+
+function toggleRecording(){
+ const btn=document.getElementById('recordBtn');
+ if(!cameraStream)return;
+ if(!recorder||recorder.state==='inactive'){
+  recordedChunks=[];
+  let options={};
+  if(MediaRecorder.isTypeSupported('video/webm;codecs=vp9'))options.mimeType='video/webm;codecs=vp9';
+  else if(MediaRecorder.isTypeSupported('video/webm'))options.mimeType='video/webm';
+  recorder=new MediaRecorder(cameraStream,options);
+  recorder.ondataavailable=e=>{if(e.data.size)recordedChunks.push(e.data)};
+  recorder.onstop=async()=>{
+   selectedVideo=URL.createObjectURL(new Blob(recordedChunks,{type:recorder.mimeType||'video/webm'}));
+   const p=document.getElementById('uploadPreview');
+   p.src=selectedVideo;p.style.display='block';
+   selectedCover=null;
+   const img=await captureThumbnail(selectedVideo);
+   if(img&&!selectedCover){selectedCover=img;showCoverPreview(img)}
+  };
+  recorder.start();
+  btn.textContent='■ إيقاف التسجيل';
+ }else{
+  recorder.stop();btn.textContent='● بدء التسجيل';
+ }
+}
+
+function stopCamera(){
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+ const p=document.getElementById('cameraPreview');
+ if(p){p.srcObject=null;p.style.display='none'}
+ const b=document.getElementById('cameraButtons');
+ if(b)b.style.display='none';
+ if(recorder&&recorder.state==='recording'){
+  recorder.stop();
+  const btn=document.getElementById('recordBtn');
+  if(btn)btn.textContent='● بدء التسجيل';
+ }
+}
+
+async function publishVideo(){
+ if(!selectedVideo){alert('اختر فيديو أو سجّل مقطعاً أولاً.');return}
+ const title=document.getElementById('videoTitle').value.trim()||'فيديو جديد';
+ const desc=document.getElementById('videoDescription').value.trim();
+ const type=document.getElementById('videoType').value;
+ const category=document.getElementById('videoCategory').value;
+ const subtitle=document.getElementById('subtitleFile').files[0];
+ let duration=0;
+ try{duration=await getVideoDuration(selectedVideo)}
+ catch(e){alert('تعذر قراءة مدة الفيديو. جرّب اختيار الفيديو مرة أخرى.');return}
+ if(type==='short'&&duration>600){
+  alert('الفيديوهات القصيرة لا يمكن أن تتجاوز 10 دقائق.');
+  return;
+ }
+ if(!selectedCover)selectedCover=await captureThumbnail(selectedVideo);
+ const video={
+  id:makeId(),src:selectedVideo,title,desc,type,category,cover:selectedCover,
+  subtitle:subtitle?URL.createObjectURL(subtitle):null,
+  isOwner:true,creator:profile.name,views:0,likes:0,duration,
+  shortComments:[],shortLiked:false,shortSubscribed:false,comments:[]
+ };
+ if(type==='short')addShort(video);
+ else{allVideos.unshift(video);renderHome()}
+ updateProfileDisplay();
+ selectedVideo=null;selectedCover=null;
+ document.getElementById('uploadPreview').removeAttribute('src');
+ document.getElementById('uploadPreview').style.display='none';
+ document.getElementById('coverPreview').style.display='none';
+ ['videoFile','coverFile','subtitleFile','videoTitle','videoDescription'].forEach(id=>{
+  document.getElementById(id).value='';
+ });
+ alert('تم نشر الفيديو.');
+ openPage('homePage');
+}
+
+function renderHome(){
+ const box=document.getElementById('videos');box.innerHTML='';
+ const list=allVideos.filter(v=>v.type==='normal');
+ if(!list.length){box.innerHTML='<div class="empty">لا توجد فيديوهات حالياً</div>';return}
+ list.forEach(video=>{
+  const card=document.createElement('article');
+  card.className='video-card';card.dataset.category=video.category;
+  const img=document.createElement('img');
+  img.className='thumbnail';img.src=video.cover||'';
+  img.onclick=()=>openWatch(video);
+  const info=document.createElement('div');info.className='video-info';
+  const h=document.createElement('h3');h.textContent=video.title;
+  const p=document.createElement('p');p.textContent=video.creator+' · '+video.views+' مشاهدة';
+  info.append(h,p);info.onclick=()=>openWatch(video);
+  card.append(img,info);box.append(card);
+ });
+}
+
+function toggleEditProfile(){
+ const box=document.getElementById('editProfileBox');
+ box.classList.toggle('open');
+ document.getElementById('editProfileName').value=profile.name;
+ document.getElementById('editProfileHandle').value=profile.handle;
+ document.getElementById('editProfileBio').value=profile.bio;
+}
+
+function changeProfileImage(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  profile.image=reader.result;
+  document.getElementById('profileAvatar').innerHTML='<img src="'+profile.image+'">';
+ };
+ reader.readAsDataURL(file);
+}
+
+async function saveProfile(){
+ profile.name=document.getElementById('editProfileName').value.trim()||'قناتي';
+ let handle=document.getElementById('editProfileHandle').value.trim()||'@my_channel';
+ if(!handle.startsWith('@'))handle='@'+handle;
+ profile.handle=handle;
+ profile.bio=document.getElementById('editProfileBio').value.trim();
+ saveAccountData();updateProfileDisplay();
+ document.getElementById('editProfileBox').classList.remove('open');
+ if(currentUser)await saveProfileToCloud();
+ else alert('تم حفظ بيانات الحساب على هذا الجهاز. سجّل الدخول لحفظها في حسابك.');
+}
+
+function showAccountTab(tab,button){
+ accountTab=tab;
+ document.querySelectorAll('.account-tabs button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ renderAccountContent();
+}
+
+function renderAccount(){
+ updateProfileDisplay();
+ renderAccountContent();
+}
+
+function findVideo(id){
+ return allVideos.concat(shorts).find(v=>v.id===id);
+}
+
+function makeAccountCard(video,options={}){
+ const card=document.createElement('div');card.className='account-card';
+ const img=document.createElement('img');img.src=video.cover||'';
+ img.onclick=()=>video.src?openWatch(video):alert('ملف الفيديو غير متاح حالياً.');
+ const title=document.createElement('h3');title.textContent=video.title||'فيديو';
+ const details=document.createElement('p');
+ details.textContent=(video.creator||profile.name)+' · '+(video.views||0)+' مشاهدة';
+ card.append(img,title,details);
+ const actions=document.createElement('div');actions.className='account-card-actions';
+ const watch=document.createElement('button');watch.textContent='▶ مشاهدة';
+ watch.onclick=()=>video.src?openWatch(video):alert('ملف الفيديو غير متاح حالياً.');
+ actions.append(watch);
+ if(options.removeHistory){
+  const remove=document.createElement('button');remove.className='danger';remove.textContent='حذف من السجل';
+  remove.onclick=()=>{
+   watchHistory=watchHistory.filter(x=>x.id!==video.id);
+   saveAccountData();renderAccountContent();
+  };
+  actions.append(remove);
+ }
+ if(options.removeDownload){
+  const remove=document.createElement('button');remove.className='danger';remove.textContent='حذف من التنزيلات';
+  remove.onclick=()=>{
+   downloadedVideos=downloadedVideos.filter(x=>x.id!==video.id);
+   saveAccountData();renderAccountContent();
+  };
+  actions.append(remove);
+ }
+ if(options.removeLike){
+  const remove=document.createElement('button');remove.textContent='إزالة الإعجاب';
+  remove.onclick=()=>{
+   likedVideos=likedVideos.filter(x=>x!==video.id);
+   saveAccountData();renderAccountContent();
+  };
+  actions.append(remove);
+ }
+ if(options.owner){
+  const remove=document.createElement('button');remove.className='danger';remove.textContent='حذف الفيديو';
+  remove.onclick=()=>deleteOwnedVideo(video);
+  actions.append(remove);
+ }
+ card.append(actions);return card;
+}
+
+function renderAccountContent(){
+ const box=document.getElementById('accountContent');box.innerHTML='';
+ let list=[],title='';
+ if(accountTab==='myVideos'){
+  title='فيديوهاتي';list=allVideos.filter(v=>v.isOwner);
+ }else if(accountTab==='myShorts'){
+  title='مقاطعي القصيرة';list=shorts.filter(v=>v.isOwner);
+ }else if(accountTab==='history'){
+  title='سجل المشاهدة';list=watchHistory.map(x=>findVideo(x.id)||x);
+ }else if(accountTab==='downloads'){
+  title='التنزيلات';list=downloadedVideos.map(x=>findVideo(x.id)||x);
+ }else if(accountTab==='liked'){
+  title='الفيديوهات التي أعجبتني';list=likedVideos.map(id=>findVideo(id)).filter(Boolean);
+ }else if(accountTab==='subscriptions'){
+  title='اشتراكاتي';
+  box.innerHTML='<div class="account-section-title">اشتراكاتي</div><div class="empty">'+(mySubscriptions.length?'قائمة القنوات التي اشتركت بها':'لم تشترك في أي قناة بعد.')+'</div>';
+  return;
+ }
+ const heading=document.createElement('div');
+ heading.className='account-section-title';heading.textContent=title;box.append(heading);
+ if(accountTab==='downloads'){
+  const note=document.createElement('div');note.className='download-note';
+  note.textContent='هذه قائمة الفيديوهات التي طلبت تنزيلها. يمكنك تنزيلها مجدداً من زر التنزيل إذا لم يعد الملف موجوداً على جهازك.';
+  box.append(note);
+ }
+ if(!list.length){
+  const empty=document.createElement('div');empty.className='empty';
+  const messages={
+   myVideos:'لم تنشر أي فيديو حتى الآن.',
+   myShorts:'لم تنشر أي مقطع قصير حتى الآن.',
+   history:'لم تشاهد أي فيديو حتى الآن.',
+   downloads:'لا توجد فيديوهات في التنزيلات.',
+   liked:'لم تعجبك أي فيديوهات حتى الآن.'
+  };
+  empty.textContent=messages[accountTab]||'لا توجد عناصر هنا.';
+  box.append(empty);return;
+ }
+ const grid=document.createElement('div');grid.className='account-grid';
+ list.forEach(video=>{
+  let options={};
+  if(accountTab==='myVideos'||accountTab==='myShorts')options.owner=true;
+  if(accountTab==='history')options.removeHistory=true;
+  if(accountTab==='downloads')options.removeDownload=true;
+  if(accountTab==='liked')options.removeLike=true;
+  grid.append(makeAccountCard(video,options));
+ });
+ box.append(grid);
+}
+
+function deleteOwnedVideo(video){
+ if(!confirm('هل تريد حذف هذا الفيديو نهائياً من قناتك؟'))return;
+ allVideos=allVideos.filter(v=>v.id!==video.id);
+ shorts=shorts.filter(v=>v.id!==video.id);
+ watchHistory=watchHistory.filter(v=>v.id!==video.id);
+ downloadedVideos=downloadedVideos.filter(v=>v.id!==video.id);
+ likedVideos=likedVideos.filter(id=>id!==video.id);
+ renderHome();saveAccountData();updateProfileDisplay();renderAccountContent();
+ if(currentVideo&&currentVideo.id===video.id)backToHome();
+}
+
+function addShort(video){
+ shorts.unshift(video);
+ renderShorts();
+ updateProfileDisplay();
+}
+
+function stopShortVideos(){
+ if(shortObserver){shortObserver.disconnect();shortObserver=null}
+ document.querySelectorAll('#shortsList video').forEach(v=>{
+  try{v.pause()}catch(e){}
+ });
+}
+
+function renderShorts(){
+ stopShortVideos();
+ const box=document.getElementById('shortsList');
+ box.innerHTML='';
+ if(!shorts.length){
+  box.innerHTML='<div class="empty">لا توجد مقاطع قصيرة حالياً</div>';
+  return;
+ }
+ shorts.forEach(v=>{
+  const item=document.createElement('div');item.className='short-item';
+  const progress=document.createElement('div');progress.className='short-progress';
+  const progressFill=document.createElement('span');progress.append(progressFill);
+  const videoArea=document.createElement('div');videoArea.className='short-video-area';
+  const player=document.createElement('video');
+  player.src=v.src;player.loop=true;player.playsInline=true;
+  player.preload='metadata';player.controls=false;player.muted=true;
+  player.setAttribute('webkit-playsinline','');
+  player.addEventListener('timeupdate',()=>{
+   if(player.duration)progressFill.style.width=(player.currentTime/player.duration*100)+'%';
+  });
+  player.addEventListener('click',()=>{
+   if(player.paused)player.play().catch(()=>{});
+   else player.pause();
+  });
+  videoArea.append(player);
+  const mute=document.createElement('button');mute.className='short-muted';
+  mute.textContent='🔇';
+  mute.onclick=()=>{
+   player.muted=!player.muted;
+   mute.textContent=player.muted?'🔇':'🔊';
+  };
+  const actions=document.createElement('div');actions.className='short-actions';
+  const likeWrap=document.createElement('div');likeWrap.className='short-action-wrap';
+  const likeBtn=document.createElement('button');
+  likeBtn.className='short-action'+(v.shortLiked?' active':'');
+  likeBtn.textContent='♥';
+  const likeNumber=document.createElement('span');likeNumber.textContent=v.likes||0;
+  likeBtn.onclick=()=>{
+   v.shortLiked=!v.shortLiked;
+   v.likes=Math.max(0,(v.likes||0)+(v.shortLiked?1:-1));
+   likeBtn.classList.toggle('active',v.shortLiked);
+   likeNumber.textContent=v.likes;
+  };
+  likeWrap.append(likeBtn,likeNumber);
+  const commentWrap=document.createElement('div');commentWrap.className='short-action-wrap';
+  const commentBtn=document.createElement('button');commentBtn.className='short-action';commentBtn.textContent='💬';
+  const commentNumber=document.createElement('span');commentNumber.textContent=(v.shortComments||[]).length;
+  commentBtn.onclick=()=>item.querySelector('.short-comments').classList.toggle('open');
+  commentWrap.append(commentBtn,commentNumber);
+  const shareWrap=document.createElement('div');shareWrap.className='short-action-wrap';
+  const shareBtn=document.createElement('button');shareBtn.className='short-action';shareBtn.textContent='↗';
+  const shareLabel=document.createElement('span');shareLabel.textContent='مشاركة';
+  shareBtn.onclick=()=>shareShort(v);
+  shareWrap.append(shareBtn,shareLabel);
+  actions.append(likeWrap,commentWrap,shareWrap);
+  const bottom=document.createElement('div');bottom.className='short-bottom';
+  const user=document.createElement('div');user.className='short-user';
+  const avatar=document.createElement('div');avatar.className='short-avatar';
+  avatar.innerHTML=profile.image?'<img src="'+profile.image+'">':'●';
+  const username=document.createElement('span');username.className='short-username';
+  username.textContent='@'+(v.creator||profile.name).replace(/^@/,'');
+  const subscribe=document.createElement('button');
+  subscribe.className='short-subscribe'+(v.shortSubscribed?' subscribed':'');
+  subscribe.textContent=v.shortSubscribed?'مشترك':'اشتراك';
+  subscribe.onclick=()=>{
+   v.shortSubscribed=!v.shortSubscribed;
+   subscribe.textContent=v.shortSubscribed?'مشترك':'اشتراك';
+   subscribe.classList.toggle('subscribed',v.shortSubscribed);
+  };
+  user.append(avatar,username,subscribe);bottom.append(user);
+  if(v.title){
+   const caption=document.createElement('div');
+   caption.className='short-caption';caption.textContent=v.title;
+   bottom.append(caption);
+  }
+  if(v.desc){
+   const desc=document.createElement('div');
+   desc.className='short-caption';desc.textContent=v.desc;
+   bottom.append(desc);
+  }
+  const commentsPanel=document.createElement('div');commentsPanel.className='short-comments';
+  const commentsTitle=document.createElement('h3');commentsTitle.textContent='التعليقات';
+  const commentsList=document.createElement('div');commentsList.className='short-comments-list';
+  function refreshShortComments(){
+   commentsList.innerHTML='';
+   (v.shortComments||[]).forEach(c=>{
+    const line=document.createElement('div');
+    line.className='short-comment';
+    line.textContent=c.creator+': '+c.text;
+    commentsList.append(line);
+   });
+   commentNumber.textContent=(v.shortComments||[]).length;
+  }
+  const form=document.createElement('div');form.className='short-comment-form';
+  const input=document.createElement('input');input.placeholder='اكتب تعليقك...';
+  const send=document.createElement('button');send.textContent='إرسال';
+  send.onclick=()=>{
+   const text=input.value.trim();if(!text)return;
+   v.shortComments=v.shortComments||[];
+   v.shortComments.push({creator:profile.name,text});
+   input.value='';refreshShortComments();
+  };
+  form.append(input,send);
+  commentsPanel.append(commentsTitle,commentsList,form);
+  refreshShortComments();
+  item.append(progress,videoArea,mute,actions,bottom,commentsPanel);
+  box.append(item);
+ });
+ const items=document.querySelectorAll('.short-item');
+ shortObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   const video=entry.target.querySelector('video');
+   if(!video)return;
+   if(entry.isIntersecting&&entry.intersectionRatio>=0.65){
+    document.querySelectorAll('#shortsList video').forEach(other=>{
+     if(other!==video)other.pause();
+    });
+    video.play().catch(()=>{});
+   }else{
+    video.pause();
+   }
+  });
+ },{threshold:[0,.3,.65,1]});
+ items.forEach(item=>shortObserver.observe(item));
+}
+
+async function shareShort(video){
+ const shareData={title:video.title||'فيديو قصير',text:'شاهد هذا المقطع على WORLD TUBE',url:location.href};
+ try{
+  if(navigator.share)await navigator.share(shareData);
+  else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert('تم نسخ رابط الموقع.')}
+  else alert('المشاركة غير مدعومة في هذا المتصفح.');
+ }catch(e){}
+}
+
+function openShorts(){
+ stopCamera();
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('mainHeader').style.display='none';
+ document.getElementById('categories').style.display='none';
+ document.getElementById('bottomNav').style.display='none';
+ const page=document.getElementById('shortsPage');
+ page.style.display='block';page.classList.add('active');
+ renderShorts();
+}
+
+function closeShorts(){
+ stopShortVideos();
+ const page=document.getElementById('shortsPage');
+ page.style.display='none';page.classList.remove('active');
+ document.getElementById('mainHeader').style.display='';
+ document.getElementById('categories').style.display='';
+ document.getElementById('bottomNav').style.display='flex';
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('homePage').classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.querySelector('nav button').classList.add('active');
+}
+
+function addToHistory(video){
+ watchHistory=watchHistory.filter(x=>x.id!==video.id);
+ watchHistory.unshift({
+  id:video.id,title:video.title,cover:video.cover,creator:video.creator,
+  views:video.views,category:video.category,type:video.type
+ });
+ if(watchHistory.length>100)watchHistory.length=100;
+ saveAccountData();
+}
+
+function openWatch(video){
+ if(!video.src){alert('ملف الفيديو غير متاح حالياً.');return}
+ currentVideo=video;video.views++;
+ addToHistory(video);
+ liked=likedVideos.includes(video.id);disliked=false;
+ subscribed=mySubscriptions.includes(video.creator);
+ comments=video.comments||[];
+ openPage('watchPage');
+ const player=document.getElementById('watchPlayer');player.innerHTML='';
+ const v=document.createElement('video');v.src=video.src;v.controls=true;v.playsInline=true;
+ if(video.subtitle){
+  const track=document.createElement('track');
+  track.kind='subtitles';track.src=video.subtitle;
+  track.srclang='ar';track.label='العربية';v.append(track);
+ }
+ player.append(v);
+ document.getElementById('watchTitle').textContent=video.title;
+ document.getElementById('watchCreator').textContent=video.creator;
+ document.getElementById('watchDescription').textContent=video.desc;
+ document.getElementById('watchViews').textContent=video.views+' مشاهدة';
+ document.getElementById('likeCount').textContent=video.likes;
+ document.getElementById('likeBtn').style.color=liked?'#ff5555':'white';
+ document.getElementById('subscribeBtn').textContent=subscribed?'مشترك':'اشتراك';
+ document.getElementById('watchAvatar').innerHTML=profile.image?'<img src="'+profile.image+'">':'●';
+ document.getElementById('commentsList').innerHTML='';
+ document.getElementById('commentInput').value='';
+ comments.forEach(c=>renderComment(c));
+ createWatchToolbar(video);renderSuggestions();
+}
+
+function createWatchToolbar(video){
+ const bar=document.getElementById('watchToolbar');bar.innerHTML='';
+ const full=document.createElement('button');full.textContent='⛶';full.title='ملء الشاشة';
+ full.onclick=()=>{
+  const player=document.querySelector('#watchPlayer video');
+  const container=document.getElementById('watchPlayer');
+  if(!player)return;
+  if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{})}
+  else if(player.requestFullscreen){player.requestFullscreen().catch(()=>{
+   container.requestFullscreen?.().catch(()=>alert('تعذر تشغيل ملء الشاشة.'));
+  })}
+  else if(container.requestFullscreen){container.requestFullscreen().catch(()=>alert('تعذر تشغيل ملء الشاشة.'))}
+  else if(player.webkitEnterFullscreen){player.webkitEnterFullscreen()}
+  else alert('ملء الشاشة غير مدعوم في هذا المتصفح.');
+ };
+ bar.append(full);
+ const settings=document.createElement('div');settings.className='menu-holder';
+ const sb=document.createElement('button');sb.textContent='⚙';
+ const sm=document.createElement('div');sm.className='popup-menu';
+ sm.innerHTML='<div style="color:#bbb;padding:7px">جودة الفيديو</div><select><option>تلقائي</option><option>الجودة الأصلية</option><option>720p HD</option><option>1080p</option></select><button>تشغيل / إيقاف الترجمة</button>';
+ sb.onclick=()=>sm.classList.toggle('open');
+ settings.append(sb,sm);
+ const more=document.createElement('div');more.className='menu-holder';
+ const mb=document.createElement('button');mb.textContent='⋮';
+ const mm=document.createElement('div');mm.className='popup-menu';
+ const speedBtn=document.createElement('button');speedBtn.textContent='سرعة الفيديو';
+ speedBtn.onclick=()=>{
+  const speed=prompt('اختر سرعة الفيديو: 0.5 أو 1 أو 1.5 أو 2');
+  const v=document.querySelector('#watchPlayer video');
+  if(v&&[.5,1,1.5,2].includes(Number(speed)))v.playbackRate=Number(speed);
+ };
+ const downloadBtn=document.createElement('button');
+ downloadBtn.textContent='تنزيل الفيديو';
+ downloadBtn.onclick=()=>downloadVideo(video);
+ mm.append(speedBtn,downloadBtn);
+ if(video.isOwner){
+  const del=document.createElement('button');
+  del.className='danger';del.textContent='حذف الفيديو';
+  del.onclick=()=>deleteOwnedVideo(video);
+  mm.append(del);
+ }
+ mb.onclick=()=>mm.classList.toggle('open');
+ more.append(mb,mm);bar.append(settings,more);
+}
+
+function downloadVideo(video){
+ if(!video.src){alert('ملف الفيديو غير متاح.');return}
+ if(!downloadedVideos.some(x=>x.id===video.id)){
+  downloadedVideos.unshift({
+   id:video.id,title:video.title,cover:video.cover,
+   creator:video.creator,views:video.views
+  });
+  saveAccountData();
+ }
+ const a=document.createElement('a');
+ a.href=video.src;a.download=(video.title||'WORLD-TUBE')+'.mp4';
+ document.body.append(a);a.click();a.remove();
+ alert('تمت إضافة الفيديو إلى قائمة التنزيلات. تحقق من مجلد التنزيلات في جهازك.');
+}
+
+function renderSuggestions(){
+ const ids=['otherVideos','creatorVideos','sideVideos'];
+ ids.forEach(id=>document.getElementById(id).innerHTML='');
+ const others=allVideos.filter(v=>v.id!==currentVideo.id);
+ ids.forEach(id=>{
+  others.forEach(v=>{
+   const card=document.createElement('div');card.className='suggest-card';
+   const img=document.createElement('img');img.src=v.cover||'';
+   const info=document.createElement('div');info.className='suggest-info';
+   const h=document.createElement('h3');h.textContent=v.title;
+   const p=document.createElement('p');p.textContent=v.creator;
+   info.append(h,p);card.append(img,info);
+   card.onclick=()=>openWatch(v);
+   document.getElementById(id).append(card);
+  });
+ });
+}
+
+function toggleLike(){
+ if(!currentVideo)return;
+ if(liked){
+  currentVideo.likes=Math.max(0,currentVideo.likes-1);liked=false;
+  likedVideos=likedVideos.filter(id=>id!==currentVideo.id);
+ }else{
+  currentVideo.likes++;liked=true;disliked=false;
+  if(!likedVideos.includes(currentVideo.id))likedVideos.unshift(currentVideo.id);
+ }
+ document.getElementById('likeCount').textContent=currentVideo.likes;
+ document.getElementById('likeBtn').style.color=liked?'#ff5555':'white';
+ saveAccountData();
+}
+
+function toggleDislike(){
+ disliked=!disliked;
+ if(disliked&&liked)toggleLike();
+}
+
+function toggleSubscribe(){
+ if(!currentVideo)return;
+ if(subscribed){
+  mySubscriptions=mySubscriptions.filter(x=>x!==currentVideo.creator);
+  subscribed=false;
+ }else{
+  if(!mySubscriptions.includes(currentVideo.creator))mySubscriptions.push(currentVideo.creator);
+  subscribed=true;
+ }
+ document.getElementById('subscribeBtn').textContent=subscribed?'مشترك':'اشتراك';
+ saveAccountData();updateProfileDisplay();
+}
+
+function shareVideo(){
+ if(!currentVideo)return;
+ if(navigator.share)navigator.share({title:currentVideo.title,url:location.href});
+ else alert('يمكنك مشاركة رابط الموقع بعد نشره.');
+}
+
+function renderComment(c){
+ const item=document.createElement('div');item.className='comment';
+ const avatar=document.createElement('div');avatar.className='comment-avatar';avatar.textContent='●';
+ const text=document.createElement('div');
+ text.textContent=(c.creator||'أنت')+': '+c.text;
+ item.append(avatar,text);
+ document.getElementById('commentsList').append(item);
+}
+
+function addComment(){
+ const input=document.getElementById('commentInput');
+ const value=input.value.trim();if(!value)return;
+ const item={text:value,creator:profile.name};
+ comments.push(item);
+ if(currentVideo)currentVideo.comments=comments;
+ renderComment(item);input.value='';
+}
+
+function addNotification(type,person,details,videoId){
+ notifications.unshift({id:makeId(),type,person,details,videoId,read:false,time:'الآن'});
+ renderNotifications();
+}
+
+function openNotifications(){
+ openPage('notificationsPage');
+ notifications.forEach(n=>n.read=true);
+ renderNotifications();
+}
+
+function renderNotifications(){
+ const box=document.getElementById('notificationList');box.innerHTML='';
+ const unread=notifications.filter(n=>!n.read).length;
+ document.getElementById('noticeCount').textContent=unread?unread+' جديد':'';
+ if(!notifications.length){
+  box.innerHTML='<div class="empty">لا توجد إشعارات حالياً</div>';return;
+ }
+ const icons={like:'❤️',mention:'@',reply:'💬',comment:'📝'};
+ const labels={like:'أعجب بتعليقك',mention:'ذكر اسمك في تعليق',reply:'رد على تعليقك',comment:'أضاف تعليقاً إلى المقطع'};
+ notifications.forEach(n=>{
+  const item=document.createElement('div');
+  item.className='notice-item '+(!n.read?'unread':'');
+  const icon=document.createElement('div');icon.className='notice-icon';
+  icon.textContent=icons[n.type]||'🔔';
+  const text=document.createElement('div');text.className='notice-text';
+  const strong=document.createElement('strong');strong.textContent=n.person+' ';
+  text.append(strong,document.createTextNode((labels[n.type]||'إشعار جديد')+' — '+n.details));
+  const time=document.createElement('small');time.textContent=n.time;text.append(time);
+  item.append(icon,text);
+  item.onclick=()=>{
+   const v=allVideos.find(x=>x.id===n.videoId);
+   if(v)openWatch(v);
+  };
+  box.append(item);
+ });
+}
+
+/* تشغيل الموقع */
+loadAccountData();
+renderHome();
+renderNotifications();
+renderShorts();
+updateAuthUI();
+checkLogin();
+
+/* تسجيل Service Worker لتجهيز التطبيق */
+if('serviceWorker' in navigator){
+ window.addEventListener('load',async()=>{
+  try{
+   await navigator.serviceWorker.register('./sw.js');
+   console.log('WORLD TUBE PWA READY');
+  }catch(error){
+   console.error('PWA Error:',error);
+  }
+ });
+}
+</script>
+</body>
+</html>
