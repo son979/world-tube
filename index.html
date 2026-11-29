@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORLD TUBE</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+button{cursor:pointer;font-family:inherit}
+header{height:62px;background:#181818;display:flex;align-items:center;justify-content:space-between;padding:0 15px}
+.logo{font-size:23px;font-weight:bold;color:#ff3030}
+.account{width:39px;height:39px;border:0;border-radius:50%;background:#333;color:white;overflow:hidden}
+.account img,.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.categories{display:flex;gap:9px;overflow:auto;padding:12px;background:#181818}
+.categories button{white-space:nowrap;background:#303030;color:white;border:0;border-radius:8px;padding:9px 15px}
+.categories button.active{background:white;color:black}
+main{padding:12px 12px 90px}
+.page{display:none}
+.page.active{display:block}
+.video-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.thumbnail{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer;background:#222}
+.video-info{padding:9px 0;cursor:pointer}
+.video-info h3{margin:0 0 7px;font-size:17px}
+.video-info p{margin:0;color:#aaa;font-size:13px}
+.empty{text-align:center;color:#888;padding:45px 10px}
+nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:#181818;display:flex;justify-content:space-around;align-items:center;z-index:10;border-top:1px solid #333}
+nav button{background:none;border:0;color:#bbb;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav button span{font-size:21px}
+nav button.active{color:white}
+h2{font-size:21px}
+.action-btn{background:#e52525;color:white;border:0;border-radius:8px;padding:12px 18px;margin:5px 0}
+.secondary-btn{background:#333;color:white;border:0;border-radius:8px;padding:12px}
+.form-box{background:#1b1b1b;padding:15px;border-radius:12px}
+input,textarea{width:100%;padding:12px;margin:8px 0;background:#292929;color:white;border:1px solid #444;border-radius:8px}
+textarea{min-height:85px}
+select{color:white}
+label{display:block;margin-top:10px}
+#cameraPreview{width:100%;background:#000;display:none}
+.preview{width:100%;max-height:300px;background:#000;margin-top:10px}
+
+/* الحساب */
+.profile-head{background:#1b1b1b;border-radius:14px;padding:20px;text-align:center;margin-bottom:18px}
+.profile-avatar{width:100px;height:100px;border-radius:50%;background:#333;margin:0 auto 12px;display:grid;place-items:center;font-size:35px;overflow:hidden;border:3px solid #444}
+.profile-name{font-size:21px;font-weight:bold;margin:8px 0}
+.profile-handle{color:#999;font-size:13px;margin-bottom:15px}
+.profile-bio{color:#ccc;line-height:1.6;margin:10px 0}
+.profile-stats{display:flex;justify-content:center;gap:30px;margin:18px 0}
+.profile-stat strong{display:block;font-size:19px}
+.profile-stat span{font-size:12px;color:#aaa}
+.profile-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.profile-buttons button{border:0;border-radius:8px;padding:10px 16px;background:#333;color:white}
+.account-tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 0 14px}
+.account-tabs button{white-space:nowrap;background:#292929;color:white;border:0;border-radius:20px;padding:11px 15px}
+.account-tabs button.active{background:white;color:#111}
+.account-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.account-card{min-width:0}
+.account-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222;border-radius:9px;cursor:pointer}
+.account-card h3{font-size:15px;margin:8px 0}
+.account-card p{font-size:12px;color:#999;margin:5px 0}
+.account-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.account-card-actions button{background:#333;color:white;border:0;border-radius:7px;padding:8px 11px;font-size:12px}
+.account-card-actions .danger{background:#982323}
+.edit-box{display:none;background:#1b1b1b;padding:15px;border-radius:12px;margin-bottom:15px}
+.edit-box.open{display:block}
+.account-section-title{font-size:18px;margin:20px 0 13px}
+.download-note{color:#999;font-size:12px;line-height:1.6;margin:12px 0}
+
+/* تسجيل الحساب */
+.auth-box{background:#1b1b1b;border-radius:12px;padding:15px;margin-bottom:15px}
+.auth-box h3{margin-top:0}
+.auth-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.auth-buttons button{flex:1;min-width:110px}
+.auth-status{font-size:13px;color:#aaa;line-height:1.7;margin:8px 0}
+.auth-email{color:#eee;overflow-wrap:anywhere}
+
+/* المقاطع القصيرة */
+#shortsPage{position:fixed;inset:0;background:#000;z-index:20;display:none;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:0}
+#shortsPage.active{display:block}
+#shortsList{display:flex;flex-direction:column;align-items:center;gap:0;padding:0}
+.short-item{width:100%;max-width:520px;height:100vh;height:100dvh;min-height:450px;position:relative;display:flex;align-items:center;justify-content:center;background:#080808;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.short-video-area{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.short-item video{width:100%;height:100%;object-fit:contain;background:#000}
+.short-back{position:fixed;top:14px;right:14px;z-index:50;background:rgba(30,30,30,.8);color:white;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
+.short-actions{position:absolute;right:12px;bottom:125px;display:flex;flex-direction:column;gap:19px;z-index:3;align-items:center}
+.short-action{border:0;background:rgba(35,35,35,.78);color:white;width:46px;height:46px;border-radius:50%;font-size:21px;display:grid;place-items:center}
+.short-action.active{color:#ff3b5c}
+.short-action-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px}
+.short-bottom{position:absolute;bottom:0;right:0;left:0;z-index:3;padding:18px 15px 28px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.short-user{display:flex;align-items:center;gap:10px}
+.short-avatar{width:36px;height:36px;border-radius:50%;background:#444;display:grid;place-items:center;overflow:hidden}
+.short-avatar img{width:100%;height:100%;object-fit:cover}
+.short-username{font-weight:bold}
+.short-subscribe{background:white;color:#111;border:0;border-radius:20px;padding:8px 15px;font-weight:bold}
+.short-subscribe.subscribed{background:#444;color:white}
+.short-caption{font-size:14px;margin-top:9px;color:#eee;max-width:80%;line-height:1.5}
+.short-comments{position:absolute;z-index:8;bottom:75px;right:10px;left:10px;max-height:45%;overflow:auto;background:#242424;border-radius:12px;padding:12px;display:none}
+.short-comments.open{display:block}
+.short-comments h3{margin:0 0 10px}
+.short-comment{padding:8px 0;border-bottom:1px solid #444;font-size:14px}
+.short-comment-form{display:flex;gap:6px}
+.short-comment-form input{min-width:0;margin:5px 0}
+.short-comment-form button{background:#e52525;color:white;border:0;border-radius:8px;padding:8px 12px}
+.short-muted{position:absolute;top:18px;left:18px;color:white;background:#2229;border:0;border-radius:50%;width:38px;height:38px;z-index:4}
+.short-progress{position:absolute;top:0;left:0;right:0;height:3px;background:#ffffff33;z-index:4}
+.short-progress span{display:block;height:100%;width:0;background:#ff3030}
+
+/* مشاهدة الفيديو */
+#watchPage{display:none;padding-bottom:30px}
+#watchPage.active{display:block}
+.watch-player{position:relative;background:#000;width:100%;aspect-ratio:16/9}
+.watch-player video{width:100%;height:100%;object-fit:contain}
+.watch-player:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;background:#000;display:flex;align-items:center;justify-content:center}
+.watch-player:fullscreen video{width:100%;height:100%;object-fit:contain}
+.watch-player video:fullscreen{width:100vw;height:100vh;object-fit:contain;background:#000}
+.watch-player:-webkit-full-screen{width:100vw;height:100vh;background:#000}
+.watch-player:-webkit-full-screen video{width:100%;height:100%;object-fit:contain}
+.watch-toolbar{display:flex;gap:10px;padding:8px 0;align-items:center}
+.watch-toolbar button{background:#292929;color:white;border:0;border-radius:50%;width:40px;height:40px;font-size:20px}
+.menu-holder{position:relative}
+.popup-menu{display:none;position:absolute;top:45px;right:0;width:205px;background:#252525;border:1px solid #444;border-radius:12px;padding:8px;z-index:30}
+.popup-menu.open{display:block}
+.popup-menu button,.popup-menu select{display:block;width:100%;text-align:right;background:#363636;color:white;border:0;border-radius:8px;padding:11px;margin:5px 0}
+.popup-menu .danger{background:#a52222}
+.watch-title{font-size:20px;margin:12px 0}
+.watch-channel{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.channel-name{display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#333;display:grid;place-items:center;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.subscribe{background:#e52525;color:white;border:0;border-radius:25px;padding:10px 18px}
+.watch-actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.watch-actions button{background:#292929;color:white;border:0;border-radius:25px;padding:10px 15px}
+.description{background:#252525;padding:14px;border-radius:12px;line-height:1.7;margin:12px 0}
+.section-title{font-size:19px;font-weight:bold;margin:24px 0 13px}
+.comment-form{display:flex;gap:8px}
+.comment-form input{flex:1;min-width:0}
+.comment-form button{background:#e52525;color:white;border:0;border-radius:8px;padding:10px 15px}
+.comment{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #292929}
+.comment-avatar{width:36px;height:36px;border-radius:50%;background:#333;display:grid;place-items:center;flex-shrink:0}
+.suggest-list{display:grid;grid-template-columns:1fr;gap:16px}
+.suggest-card{display:flex;gap:12px;cursor:pointer}
+.suggest-card img{width:42%;aspect-ratio:16/9;object-fit:cover}
+.suggest-info{padding:5px;min-width:0}
+.suggest-info h3{font-size:14px;margin:3px 0 8px}
+.suggest-info p{font-size:12px;color:#aaa;margin:0}
+.back-button{background:#292929;color:white;border:0;border-radius:8px;padding:10px 15px;margin-bottom:10px}
+.notice-button{width:100%;display:flex;align-items:center;justify-content:space-between;background:#292929;color:white;border:0;border-radius:10px;padding:16px;font-size:17px}
+.notice-count{background:#e52525;border-radius:20px;padding:4px 9px;font-size:12px}
+.notice-item{display:flex;gap:12px;padding:15px 5px;border-bottom:1px solid #333;cursor:pointer}
+.notice-icon{width:43px;height:43px;border-radius:50%;background:#292929;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.notice-text{line-height:1.6;flex:1}
+.notice-text small{display:block;color:#999;margin-top:4px}
+.notice-item.unread{background:#202020}
+@media(min-width:850px){
+.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.account-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.watch-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px}
+}
+@media(max-width:420px){
+.short-actions{right:8px;bottom:125px;gap:16px}
+.short-action{width:42px;height:42px;font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header id="mainHeader">
+ <div class="logo">WORLD TUBE</div>
+ <button class="account" onclick="openPage('accountPage')"><span id="headerAvatar">●</span></button>
+</header>
+
+<div class="categories" id="categories">
+ <button class="active" onclick="filterCategory('الكل',this)">الكل</button>
+ <button onclick="filterCategory('الألعاب',this)">الألعاب</button>
+ <button onclick="filterCategory('الأنمي',this)">الأنمي</button>
+ <button onclick="filterCategory('الرياضة',this)">الرياضة</button>
+ <button onclick="filterCategory('التقنية',this)">التقنية</button>
+ <button onclick="filterCategory('الترفيه',this)">الترفيه</button>
+ <button onclick="filterCategory('التعليم',this)">التعليم</button>
+ <button onclick="filterCategory('الموسيقى',this)">الموسيقى</button>
+</div>
+
+<main>
+<section class="page active" id="homePage">
+ <div class="video-grid" id="videos"><div class="empty">لا توجد فيديوهات حالياً</div></div>
+</section>
+
+<!-- صفحة صناعة الفيديو -->
+<section class="page" id="createPage">
+<h2>صناعة الفيديو</h2>
+<div class="form-box">
+
+ <button class="action-btn" onclick="startCamera()">🎥 إنشاء فيديو بالكاميرا</button>
+ <button class="secondary-btn" onclick="document.getElementById('videoFile').click()">＋ إضافة فيديو من الجهاز</button>
+
+ <input type="file" id="videoFile" accept="video/*" hidden onchange="chooseVideo(event)">
+
+ <video id="cameraPreview" autoplay playsinline muted></video>
+
+ <div id="cameraButtons" style="display:none">
+  <button class="action-btn" onclick="toggleRecording()" id="recordBtn">● بدء التسجيل</button>
+  <button class="secondary-btn" onclick="switchCamera()">تبديل الكاميرا</button>
+  <button class="secondary-btn" onclick="stopCamera()">إغلاق الكاميرا</button>
+ </div>
+
+ <video id="uploadPreview" class="preview" controls playsinline style="display:none"></video>
+
+ <h3>صورة غلاف الفيديو</h3>
+ <input type="file" id="coverFile" accept="image/*" onchange="chooseCover(event)">
+ <img id="coverPreview" style="display:none;width:100%;max-height:220px;object-fit:contain">
+
+ <input id="videoTitle" placeholder="عنوان الفيديو">
+ <textarea id="videoDescription" placeholder="وصف الفيديو"></textarea>
+
+ <label>نوع المقطع</label>
+ <select id="videoType" style="width:100%;padding:12px;background:#292929;border-radius:8px">
+  <option value="normal">فيديو عادي</option>
+  <option value="short">فيديو قصير (10 دقائق كحد أقصى)</option>
+ </select>
+
+ <label>التصنيف</label>
+ <select id="videoCategory" style="width:100%;padding:12px;background:#292929;border-radius:8px">
+  <option>الترفيه</option><option>الألعاب</option><option>الأنمي</option><option>الرياضة</option><option>التقنية</option><option>التعليم</option><option>الموسيقى</option>
+ </select>
+
+ <label>ملف الترجمة (VTT)</label>
+ <input type="file" id="subtitleFile" accept=".vtt,text/vtt">
+
+ <button class="action-btn" onclick="publishVideo()">نشر الفيديو</button>
+</div>
+</section>
+
+<section class="page" id="chatPage">
+ <h2>الدردشة</h2>
+ <button class="notice-button" onclick="openNotifications()">
+  <span>🔔 الإشعارات</span><span id="noticeCount"></span>
+ </button>
+ <div class="empty">الدردشة ستتوفر عند ربط الموقع بنظام محادثات.</div>
+</section>
+
+<section class="page" id="notificationsPage">
+ <button class="back-button" onclick="openPage('chatPage')">← الرجوع للدردشة</button>
+ <h2>الإشعارات</h2>
+ <div id="notificationList"></div>
+</section>
+
+<!-- الحساب -->
+<section class="page" id="accountPage">
+
+ <div class="auth-box">
+  <h3>حساب WORLD TUBE</h3>
+  <div id="authStatus" class="auth-status">سجّل الدخول بالبريد الإلكتروني لحفظ ملف حسابك.</div>
+  <div id="authForm">
+   <input type="email" id="authEmail" placeholder="البريد الإلكتروني" autocomplete="email">
+   <input type="password" id="authPassword" placeholder="كلمة المرور" autocomplete="current-password">
+   <div class="auth-buttons">
+    <button class="action-btn" onclick="signUp()">إنشاء حساب</button>
+    <button class="secondary-btn" onclick="signIn()">تسجيل الدخول</button>
+   </div>
+   <button class="secondary-btn" style="width:100%;margin-top:8px" onclick="resetPassword()">نسيت كلمة المرور؟</button>
+  </div>
+  <button id="signOutBtn" class="secondary-btn" style="display:none;width:100%" onclick="signOut()">تسجيل الخروج</button>
+ </div>
+
+ <div class="profile-head">
+  <div class="profile-avatar" id="profileAvatar">●</div>
+  <div class="profile-name" id="profileName">قناتي</div>
+  <div class="profile-handle" id="profileHandle">@my_channel</div>
+  <div class="profile-bio" id="profileBio">مرحباً بكم في قناتي على WORLD TUBE</div>
+  <div class="profile-stats">
+   <div class="profile-stat"><strong id="myVideoCount">0</strong><span>فيديوهاتي</span></div>
+   <div class="profile-stat"><strong id="mySubscriberCount">0</strong><span>المشتركون</span></div>
+   <div class="profile-stat"><strong id="myFollowingCount">0</strong><span>الاشتراكات</span></div>
+  </div>
+  <div class="profile-buttons">
+   <button onclick="toggleEditProfile()">✏️ تعديل الحساب</button>
+  </div>
+ </div>
+
+ <div class="edit-box" id="editProfileBox">
+  <h3>تعديل الحساب</h3>
+  <label>صورة الحساب</label>
+  <input type="file" id="profileImageInput" accept="image/*" onchange="changeProfileImage(event)">
+  <label>اسم الحساب</label>
+  <input id="editProfileName" placeholder="اسم الحساب">
+  <label>اسم المستخدم</label>
+  <input id="editProfileHandle" placeholder="@username">
+  <label>الوصف</label>
+  <textarea id="editProfileBio" placeholder="اكتب وصف حسابك"></textarea>
+  <button class="action-btn" onclick="saveProfile()">حفظ التعديلات</button>
+  <button class="secondary-btn" onclick="toggleEditProfile()">إغلاق</button>
+ </div>
+
+ <div class="account-tabs">
+  <button class="active" onclick="showAccountTab('myVideos',this)">فيديوهاتي</button>
+  <button onclick="showAccountTab('myShorts',this)">مقاطعي القصيرة</button>
+  <button onclick="showAccountTab('history',this)">سجل المشاهدة</button>
+  <button onclick="showAccountTab('downloads',this)">التنزيلات</button>
+  <button onclick="showAccountTab('liked',this)">الإعجابات</button>
+  <button onclick="showAccountTab('subscriptions',this)">اشتراكاتي</button>
+ </div>
+ <div id="accountContent"></div>
+</section>
+
+<!-- مشاهدة الفيديو -->
+<section class="page" id="watchPage">
+ <button class="back-button" onclick="backToHome()">← الرجوع للفيديوهات</button>
+ <div class="watch-layout">
+  <div>
+   <div class="watch-player" id="watchPlayer"></div>
+   <div class="watch-toolbar" id="watchToolbar"></div>
+   <h2 class="watch-title" id="watchTitle"></h2>
+   <div class="watch-channel">
+    <div class="channel-name"><div class="avatar" id="watchAvatar">●</div><div><strong id="watchCreator"></strong><div style="font-size:12px;color:#aaa">صانع محتوى</div></div></div>
+    <button class="subscribe" id="subscribeBtn" onclick="toggleSubscribe()">اشتراك</button>
+   </div>
+   <div class="watch-actions">
+    <button id="likeBtn" onclick="toggleLike()">👍 <span id="likeCount">0</span></button>
+    <button id="dislikeBtn" onclick="toggleDislike()">👎</button>
+    <button onclick="shareVideo()">مشاركة ↗</button>
+   </div>
+   <div class="description"><strong id="watchViews">0 مشاهدة</strong><p id="watchDescription"></p></div>
+   <div class="section-title">التعليقات</div>
+   <div class="comment-form"><input id="commentInput" placeholder="أضف تعليقاً..."><button onclick="addComment()">إرسال</button></div>
+   <div id="commentsList"></div>
+   <div class="section-title">فيديوهات أخرى</div>
+   <div class="suggest-list" id="otherVideos"></div>
+   <div class="section-title">المزيد من صانع المحتوى</div>
+   <div class="suggest-list" id="creatorVideos"></div>
+  </div>
+  <div><div class="section-title">مقاطع مقترحة</div><div class="suggest-list" id="sideVideos"></div></div>
+ </div>
+</section>
+</main>
+
+<!-- صفحة الفيديوهات القصيرة -->
+<div id="shortsPage">
+ <button class="short-back" onclick="closeShorts()">✕</button>
+ <div id="shortsList"><div class="empty">لا توجد مقاطع قصيرة حالياً</div></div>
+</div>
+
+<nav id="bottomNav">
+ <button class="active" onclick="openPage('homePage',this)"><span>⌂</span>الرئيسية</button>
+ <button onclick="openShorts(this)"><span>▣</span>فيديوهات قصيرة</button>
+ <button onclick="openPage('createPage',this)"><span>＋</span>إنشاء</button>
+ <button onclick="openPage('chatPage',this)"><span>☏</span>الدردشة</button>
+ <button onclick="openPage('accountPage',this)"><span>●</span>الحساب</button>
+</nav>
+
+<script>
+/* إعداد Supabase */
+const SUPABASE_URL='https://ihhepocyrxrpwxqvyjju.supabase.co';
+const SUPABASE_KEY='sb_publishable_yLbmEIPPkSRYJ8orynyJ7Q_QAZqvOvZ';
+let supabaseClient=null;
+let currentUser=null;
+
+try{
+ if(window.supabase){
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ }
+}catch(e){console.log('تعذر تهيئة Supabase',e)}
+
+let selectedVideo=null,selectedCover=null,camera
